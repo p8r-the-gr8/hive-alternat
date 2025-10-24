@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: hive-alternat-config-02
+  namespace: hive
+stringData:
+  install-config.yaml: |
+    apiVersion: v1
+    baseDomain: <base domain>
+    compute:
+    - architecture: amd64
+      hyperthreading: Enabled
+      name: worker
+      platform:
+        aws:
+          type: m6i.4xlarge
+      replicas: 3
+    controlPlane:
+      architecture: amd64
+      hyperthreading: Enabled
+      name: master
+      platform: {}
+      replicas: 3
+    metadata:
+      creationTimestamp: null
+      name: hive-alternat-02
+    networking:
+      clusterNetwork:
+      - cidr: 10.128.0.0/14
+        hostPrefix: 23
+      machineNetwork:
+      - cidr: 10.0.0.0/16
+      networkType: OVNKubernetes
+      serviceNetwork:
+      - 172.30.0.0/16
+    platform:
+      aws:
+        region: eu-west-1
+        subnets:
+          - <private subnet 1>
+          - <private subnet 2>
+          - <private subnet 3>
+          - <public subnet 1>
+          - <public subnet 2>
+          - <public subnet 3>
+    publish: External
+type: Opaque

@@ -1,0 +1,22 @@
+apiVersion: hive.openshift.io/v1
+kind: ClusterDeployment
+metadata:
+  name: hive-alternat-02
+  namespace: hive
+spec:
+  baseDomain: <base domain>
+  clusterName: hive-alternat-02
+  platform:
+    aws:
+      credentialsSecretRef:
+        name: hive-aws-creds
+      region: eu-west-1
+  provisioning:
+    imageSetRef:
+      name: openshift-v4.18.0
+    installConfigSecretRef:
+      name: hive-alternat-config-02
+    sshPrivateKeySecretRef:
+      name: hive-ssh-key
+  pullSecretRef:
+    name: global-pull-secret
